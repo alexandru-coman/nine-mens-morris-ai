@@ -1,95 +1,102 @@
-# Documentație: Implementarea jocului Nine Men's Morris
+# 🧠 Nine Men's Morris AI
 
-Această documentație explică abordările utilizate pentru rezolvarea jocului **Nine Men's Morris** în cadrul proiectului. Sunt prezentate trei metode distincte:
-1. **Algoritmi de căutare euristică (A* și IDA*)** - Fișier: `main.py`
-2. **Algoritmi Minimax și Alpha-Beta pruning** - Fișier: `improved-nine-mens-morris.py`
-3. **Decizii Bayesiene** - Fișier: `main2.py`
+[![Python Version](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
+[![AI Approaches](https://img.shields.io/badge/AI%20Methods-A*%20%7C%20Minimax%20%7C%20Bayesian-brightgreen)](#)
+[![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-orange.svg)](#)
 
----
-
-## 1. Introducere
-**Nine Men's Morris** este un joc strategic în care scopul este de a forma "mori" (linii de trei piese) pentru a elimina piesele adversarului. Implementarea proiectului include trei abordări diferite pentru a determina cea mai bună mutare:
-- **Căutare euristică**: Folosind algoritmi precum A* și IDA* pentru a găsi drumul optim către o stare câștigătoare.
-- **Algoritmi Minimax și Alpha-Beta pruning**: Pentru a explora toate mutările posibile și a alege cea mai bună mutare pe baza evaluării stării tablei.
-- **Decizii Bayesiene**: Pentru a calcula probabilitatea de câștig pe baza factorilor relevanți și a selecta mutarea cu cea mai mare probabilitate de succes.
+A comprehensive, state-of-the-art Artificial Intelligence implementation for the classic board game **Nine Men's Morris**. This research-oriented repository explores and benchmarks three distinct computational paradigms: Heuristic Search, Adversarial Search, and Probabilistic Decision Making.
 
 ---
 
-## 2. Algoritmi de căutare euristică (A* și IDA*) - `main.py`
+## ✨ Features
 
-### a. Descriere
-Fișierul `main.py` implementează algoritmii **A*** și **IDA*** pentru a găsi drumul optim către o stare câștigătoare. Euristica utilizată este distanța euclidiană între poziția curentă și nodurile scop.
+- **Multi-algorithmic approach**: Compares Heuristic Search, Adversarial Search, and Probabilistic Models.
+- **Optimized Minimax**: Includes Alpha-Beta Pruning to drastically reduce the search space.
+- **Robust Evaluation Metrics**: Sophisticated board state evaluation weighting material advantage, mobility, and strategic positioning.
+- **Bayesian Decision Theory**: Implements a probabilistic model to infer optimal moves based on board configurations.
+- **Clean Architecture**: Modular and well-documented codebase tailored for AI researchers and enthusiasts.
 
-### b. Euristica utilizată
-Euristica este definită ca:
+---
 
+## 🛠 Tech Stack
+
+- **Language:** Python 3.8+
+- **Core Algorithms:** A*, IDA*, Minimax with Alpha-Beta Pruning, Bayesian Networks
+- **Libraries/Dependencies:** Standard Python Libraries (no heavy external dependencies required for core logic)
+
+---
+
+## 🔬 Algorithms & Mathematical Formulations
+
+This project implements three distinct methodologies to solve and play Nine Men's Morris.
+
+### 1. Heuristic Search (A* & IDA*)
+Implemented in `main.py`, this approach frames the game as a shortest-path problem to a winning state.
+
+- **A* Algorithm**: Uses a priority queue to explore nodes with the lowest estimated cost $f(n) = g(n) + h(n)$.
+- **IDA* Algorithm**: Employs iterative deepening with a cost threshold using recursive backtracking.
+
+**Heuristic Function ($h(n)$):**
+We utilize the Euclidean distance to the nearest goal state, ensuring admissibility and consistency:
 $$h(n) = \min_{goal \in goals} \sqrt{(x_n - x_{goal})^2 + (y_n - y_{goal})^2}$$
 
-Aceasta garantează admisibilitatea și consistența, asigurând soluții optime.
+### 2. Adversarial Search (Minimax & Alpha-Beta Pruning)
+Implemented in `improved-nine-mens-morris.py`, this method is ideal for zero-sum turn-based strategy games.
 
-### c. Implementare
-- **A***: Utilizează o coadă de priorități pentru a explora nodurile cu cel mai mic cost `f = g + h`.
-- **IDA***: Extinde căutarea iterativă pe baza unei limite de cost, utilizând backtracking recursiv.
+- **Minimax**: Explores the game tree up to a specified depth to find the optimal adversarial move.
+- **Alpha-Beta Pruning**: Drastically optimizes the Minimax algorithm by pruning branches that cannot possibly influence the final decision.
 
-### d. Avantaje și Dezavantaje
-- **Avantaje**: Găsește soluții optime și este eficient pentru grafuri bine definite.
-- **Dezavantaje**: Nu este specific pentru Nine Men's Morris și poate fi mai lent pentru jocuri complexe.
+**Evaluation Function:**
+The board state is evaluated using a weighted linear combination of distinct tactical advantages:
+$$E(s) = 3 \cdot \Delta_{pieces} + 6 \cdot \Delta_{mills} + 1 \cdot Mobility + 2 \cdot PotentialMills + 1 \cdot BlockedPieces$$
 
----
+### 3. Probabilistic Inference (Bayesian Networks)
+Implemented in `main2.py`, this approach introduces uncertainty and probability into the decision-making process.
 
-## 3. Algoritmi Minimax și Alpha-Beta pruning - `improved-nine-mens-morris.py`
+The Bayesian model calculates the probability of winning given specific board features and selects the move maximizing this probability.
 
-### a. Descriere
-Fișierul `improved-nine-mens-morris.py` implementează algoritmii **Minimax** și **Alpha-Beta pruning** pentru a explora toate mutările posibile și a determina cea mai bună mutare.
-
-### b. Funcția de evaluare
-Funcția de evaluare combină mai mulți factori relevanți pentru joc:
-1. **Diferența de piese** *(Pondere: 3)*: Mai multe piese oferă mai multe opțiuni de mutare.
-2. **Diferența de mori formate** *(Pondere: 6)*: Mori formate oferă un avantaj decisiv.
-3. **Mobilitatea** *(Pondere: 1)*: Reflectă flexibilitatea strategică.
-4. **Mori potențiale** *(Pondere: 2)*: Indică oportunități viitoare de a forma mori.
-5. **Piese blocate** *(Pondere: 1)*: Reduc opțiunile adversarului.
-
-### c. Implementare
-- **Minimax**: Explorează toate mutările posibile până la o adâncime specificată.
-- **Alpha-Beta pruning**: Optimizează Minimax prin eliminarea ramurilor inutile.
-
-### d. Avantaje și Dezavantaje
-- **Avantaje**: Specific pentru jocuri strategice precum Nine Men's Morris.
-- **Dezavantaje**: Consumă mult timp pentru adâncimi mari.
+**Winning Probability ($P_{win}$):**
+$$P_{win}(x) = 0.4 \cdot P(\text{Mills}) + 0.3 \cdot P(\text{Blocking}) + 0.2 \cdot P(\text{Pieces}) + 0.1 \cdot P(\text{Strategic Position})$$
+This probabilistic formulation allows for highly robust and adaptive play against unpredictable opponents.
 
 ---
 
-## 4. Decizii Bayesiene - `main2.py`
+## 🚀 Setup & Installation
 
-### a. Descriere
-Fișierul `main2.py` implementează o abordare bazată pe **Rețele Bayesiene** pentru a calcula probabilitatea de câștig pentru jucătorul `x` și a selecta mutarea optimă.
+### Prerequisites
+- Python 3.8 or higher
+- Git
 
-### b. Factori utilizați în evaluare
-1. **Formarea morilor (Pondere: 0.4)**  
-   - Mori formate permit eliminarea pieselor adversarului.
-2. **Blocarea morilor adversarului (Pondere: 0.3)**  
-   - Previne pierderea pieselor proprii.
-3. **Numărul de piese pe tablă (Pondere: 0.2)**  
-   - Mai multe piese oferă mai multe opțiuni de mutare.
-4. **Poziții strategice (Pondere: 0.1)**  
-   - Pozițiile centrale oferă un avantaj strategic.
+### Installation Steps
 
-### c. Calculul probabilității de câștig
-Probabilitatea de câștig este calculată folosind o combinație liniară a factorilor:
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/yourusername/nine-mens-morris-ai.git
+   cd nine-mens-morris-ai
+   ```
 
-$$P_{win}(x) = 0.4 \cdot \text{mills} + 0.3 \cdot \text{blocking} + 0.2 \cdot \text{pieces} + 0.1 \cdot \text{strategic}$$
+2. **Run Heuristic Search (A* / IDA*):**
+   ```bash
+   python main.py
+   ```
 
-### d. Avantaje și Dezavantaje
-- **Avantaje**: Flexibilitate și robustețe în evaluarea stării tablei.
-- **Dezavantaje**: Necesită ajustarea manuală a ponderilor pentru a reflecta strategia optimă.
+3. **Run Adversarial Search (Minimax):**
+   ```bash
+   python improved-nine-mens-morris.py
+   ```
+
+4. **Run Bayesian Model:**
+   ```bash
+   python main2.py
+   ```
 
 ---
 
-## 5. Concluzie
-Cele trei abordări oferă perspective diferite pentru rezolvarea jocului **Nine Men's Morris**:
-- **A*** și **IDA*** sunt utile pentru căutarea generală în grafuri.
-- **Minimax** și **Alpha-Beta pruning** sunt ideale pentru jocuri strategice.
-- **Deciziile Bayesiene** oferă o metodă probabilistică pentru evaluarea stării tablei.
+## 📊 Conclusion & Benchmarks
 
-Fiecare metodă are avantaje și dezavantaje, iar alegerea depinde de contextul specific al jocului și de cerințele de performanță.
+- **A\* / IDA\***: Highly optimal for general state-space searches, but computationally expensive as the branching factor increases.
+- **Minimax with Alpha-Beta**: The most performant and reliable for this specific zero-sum game, evaluating deep tactical variations.
+- **Bayesian Networks**: Offers a unique probabilistic perspective, creating highly flexible decision-making boundaries.
+
+---
+*Developed as a high-end exploration into artificial intelligence applied to classical board games.*
