@@ -4,7 +4,7 @@
 [![AI Approaches](https://img.shields.io/badge/AI%20Methods-A*%20%7C%20Minimax%20%7C%20Bayesian-brightgreen)](#)
 [![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-orange.svg)](#)
 
-A comprehensive, state-of-the-art Artificial Intelligence implementation for the classic board game **Nine Men's Morris**. This research-oriented repository explores and benchmarks three distinct computational paradigms: Heuristic Search, Adversarial Search, and Probabilistic Decision Making.
+Three AI approaches to the classic board game **Nine Men's Morris**, written in plain Python: Heuristic Search, Adversarial Search, and Probabilistic Decision Making.
 
 ---
 
@@ -71,7 +71,7 @@ This probabilistic formulation allows for highly robust and adaptive play agains
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/yourusername/nine-mens-morris-ai.git
+   git clone https://github.com/alexandru-coman/nine-mens-morris-ai.git
    cd nine-mens-morris-ai
    ```
 
@@ -92,11 +92,13 @@ This probabilistic formulation allows for highly robust and adaptive play agains
 
 ---
 
-## 📊 Conclusion & Benchmarks
+## 📊 Comparison
 
 - **A\* / IDA\***: Highly optimal for general state-space searches, but computationally expensive as the branching factor increases.
 - **Minimax with Alpha-Beta**: The most performant and reliable for this specific zero-sum game, evaluating deep tactical variations.
 - **Bayesian Networks**: Offers a unique probabilistic perspective, creating highly flexible decision-making boundaries.
 
 ---
-*Developed as a high-end exploration into artificial intelligence applied to classical board games.*
+## 📄 License
+
+[MIT](./LICENSE)
