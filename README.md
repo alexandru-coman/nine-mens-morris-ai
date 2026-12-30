@@ -1,63 +1,42 @@
 # 🧠 Nine Men's Morris AI
 
 [![Python Version](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/)
-[![AI Approaches](https://img.shields.io/badge/AI%20Methods-A*%20%7C%20Minimax%20%7C%20Bayesian-brightgreen)](#)
-[![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-orange.svg)](#)
+[![Methods](https://img.shields.io/badge/Methods-Minimax%20%7C%20Weighted%20scoring%20%7C%20A*-brightgreen)](#)
 
-Three AI approaches to the classic board game **Nine Men's Morris**, written in plain Python: Heuristic Search, Adversarial Search, and Probabilistic Decision Making.
-
----
-
-## ✨ Features
-
-- **Multi-algorithmic approach**: Compares Heuristic Search, Adversarial Search, and Probabilistic Models.
-- **Optimized Minimax**: Includes Alpha-Beta Pruning to drastically reduce the search space.
-- **Robust Evaluation Metrics**: Sophisticated board state evaluation weighting material advantage, mobility, and strategic positioning.
-- **Bayesian Decision Theory**: Implements a probabilistic model to infer optimal moves based on board configurations.
-- **Clean Architecture**: Modular and well-documented codebase tailored for AI researchers and enthusiasts.
+Search and game AI for the board game **Nine Men's Morris**, written in Python. There are three separate scripts: a Minimax player, a player based on a weighted score, and A*/IDA* pathfinding on a graph.
 
 ---
 
-## 🛠 Tech Stack
+## 🔬 How it works
 
-- **Language:** Python 3.8+
-- **Core Algorithms:** A*, IDA*, Minimax with Alpha-Beta Pruning, Bayesian Networks
-- **Libraries/Dependencies:** Standard Python Libraries (no heavy external dependencies required for core logic)
+### 1. Minimax with alpha-beta pruning
 
----
+`improved-nine-mens-morris.py` searches the game tree to a fixed depth and returns the best move. Alpha-beta pruning is optional, so the two versions can be compared.
 
-## 🔬 Algorithms & Mathematical Formulations
+Each position is scored from the point of view of `x`, as a weighted sum of differences between the two players:
 
-This project implements three distinct methodologies to solve and play Nine Men's Morris.
+$$E(s) = 3 \cdot \Delta_{pieces} + 6 \cdot \Delta_{mills} + 1 \cdot \Delta_{mobility} + 2 \cdot \Delta_{potential\ mills} + 1 \cdot \Delta_{blocked}$$
 
-### 1. Heuristic Search (A* & IDA*)
-Implemented in `main.py`, this approach frames the game as a shortest-path problem to a winning state.
+Won and lost positions score 1000 and -1000.
 
-- **A* Algorithm**: Uses a priority queue to explore nodes with the lowest estimated cost $f(n) = g(n) + h(n)$.
-- **IDA* Algorithm**: Employs iterative deepening with a cost threshold using recursive backtracking.
+### 2. Weighted scoring
 
-**Heuristic Function ($h(n)$):**
-We utilize the Euclidean distance to the nearest goal state, ensuring admissibility and consistency:
+`main2.py` rates every free position where `x` could place a piece and picks the best one. The score is between 0 and 1:
+
+$$score = 0.4 \cdot mills + 0.3 \cdot blocking + 0.2 \cdot pieces + 0.1 \cdot key\ positions$$
+
+Each term is the share that belongs to `x`. The weights are set by hand and not learned from games, so the result is a heuristic and not a real probability, even though the functions are named `bayesian_*`.
+
+### 3. A* and IDA*
+
+`main.py` finds a path from a start node to the nearest goal on a weighted graph with 24 nodes. It is a pathfinding exercise and does not play the game.
+
+- **A\*** expands the node with the lowest $f(n) = g(n) + h(n)$, using a priority queue.
+- **IDA\*** does a depth-first search with a limit on $f(n)$ that grows at each iteration.
+
+The heuristic is the straight-line distance to the nearest goal:
+
 $$h(n) = \min_{goal \in goals} \sqrt{(x_n - x_{goal})^2 + (y_n - y_{goal})^2}$$
-
-### 2. Adversarial Search (Minimax & Alpha-Beta Pruning)
-Implemented in `improved-nine-mens-morris.py`, this method is ideal for zero-sum turn-based strategy games.
-
-- **Minimax**: Explores the game tree up to a specified depth to find the optimal adversarial move.
-- **Alpha-Beta Pruning**: Drastically optimizes the Minimax algorithm by pruning branches that cannot possibly influence the final decision.
-
-**Evaluation Function:**
-The board state is evaluated using a weighted linear combination of distinct tactical advantages:
-$$E(s) = 3 \cdot \Delta_{pieces} + 6 \cdot \Delta_{mills} + 1 \cdot Mobility + 2 \cdot PotentialMills + 1 \cdot BlockedPieces$$
-
-### 3. Probabilistic Inference (Bayesian Networks)
-Implemented in `main2.py`, this approach introduces uncertainty and probability into the decision-making process.
-
-The Bayesian model calculates the probability of winning given specific board features and selects the move maximizing this probability.
-
-**Winning Probability ($P_{win}$):**
-$$P_{win}(x) = 0.4 \cdot P(\text{Mills}) + 0.3 \cdot P(\text{Blocking}) + 0.2 \cdot P(\text{Pieces}) + 0.1 \cdot P(\text{Strategic Position})$$
-This probabilistic formulation allows for highly robust and adaptive play against unpredictable opponents.
 
 ---
 
@@ -65,6 +44,7 @@ This probabilistic formulation allows for highly robust and adaptive play agains
 
 ### Prerequisites
 - Python 3.8 or higher
+- NumPy (imported by `main2.py`)
 - Git
 
 ### Installation Steps
@@ -75,30 +55,23 @@ This probabilistic formulation allows for highly robust and adaptive play agains
    cd nine-mens-morris-ai
    ```
 
-2. **Run Heuristic Search (A* / IDA*):**
+2. **Run A* / IDA*:**
    ```bash
    python main.py
    ```
 
-3. **Run Adversarial Search (Minimax):**
+3. **Run Minimax:**
    ```bash
    python improved-nine-mens-morris.py
    ```
 
-4. **Run Bayesian Model:**
+4. **Run the weighted scoring player:**
    ```bash
    python main2.py
    ```
 
 ---
 
-## 📊 Comparison
-
-- **A\* / IDA\***: Highly optimal for general state-space searches, but computationally expensive as the branching factor increases.
-- **Minimax with Alpha-Beta**: The most performant and reliable for this specific zero-sum game, evaluating deep tactical variations.
-- **Bayesian Networks**: Offers a unique probabilistic perspective, creating highly flexible decision-making boundaries.
-
----
 ## 📄 License
 
 [MIT](./LICENSE)
